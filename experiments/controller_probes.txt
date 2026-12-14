@@ -1,0 +1,53 @@
+Reviewed controller.py SHA-256 fd4968c4eed9432123cff9664698debf1d4cbaa64b726e6f4bc11b73ef72c25c
+Reviewer diagnostics on v7. No new model inference or live messages.
+
+1. Missing dependency (deliberate fault injection)
+H takes 58 minutes, A takes 57. Only the cap changes from 60 to 57.
+  full, omitted edge None: retire -> offer
+  selective, omitted edge None: retire -> offer
+  selective, omitted edge ('h.budget', 'cap'): retire -> retire
+The intact controllers agree. This extra case exposes the seeded fault
+that was invisible on the paper's original trace (Table 10).
+
+2. Local handoff contract (no transport or acknowledgements)
+  Stale revision, denied permission and closed floor all block handoff.
+  First handoff 'A', same-version retry None, next version 'B'.
+  With both cues consumed, update=offer, send=None.
+  By design the cursor advances on handoff. A lost cue requires external recovery.
+  Caller violation: old text '24 + 33' is accepted under the current revision
+  even though A is now 26 + 33. The caller must regenerate the text.
+
+3. Two-turn threshold (constructed short opportunity)
+  Revision 0, idle turns 0, decision offer, handoff None
+  Revision 1, idle turns 1, decision offer, handoff None
+  Revision 2, idle turns 2, decision retire, handoff None
+  The opportunity closed before delivery was allowed. This is intended behavior.
+  Idle counts are supplied here. A study update need not be one conversational turn.
+
+4. Malformed inputs (robustness gap outside intended types)
+  {'permission': 'false'} releases 'A'.
+  {'floor_open': 'closed'} releases 'A'.
+  {'idle_turns': nan} releases 'A'.
+  Require actual booleans and a nonnegative integer idle count at the interface.
+
+5. Field equality (custom deterministic rule, outside the paper's base rules)
+  full, +0.0 -> -0.0: retire -> offer, changed=[]
+  selective, +0.0 -> -0.0: retire -> retire, changed=[]
+  Both floats are finite and compare equal in Python, but the rule sees the sign.
+  Require rules to treat equal field values alike or strengthen change detection.
+
+6. Post-hoc randomized check of the integer base rules
+  Seed 20261213, 512 sessions x 64 snapshots = 32768.
+  Every session starts from migration v0. The reference implements Table 2 directly.
+  Histories include absent fields, None, '?', repeated states and batch changes.
+  Reference actions {'check': 27690, 'offer': 420, 'replan': 2549, 'retire': 2109}
+  full discrepancies: 0
+  selective discrepancies: 0
+  selective missing h.budget/cap discrepancies: 571
+  selective missing h.gate/hg discrepancies: 5529
+  selective missing a.gate/ag discrepancies: 2353
+  full vs selective discrepancies: 0
+  Only deliberate omissions cause disagreement in this sampled domain.
+  Counts describe correlated synthetic cases. They cannot establish deployment risk.
+
+All v7 observations above reproduced, including the documented limitations.

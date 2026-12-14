@@ -1,0 +1,35 @@
+Entries and verified digests: 71 70
+Window lengths {2: 6, 1: 12}
+0.5 direct {'raw': 25, 'rotated': 23, 'verified': 28}
+notes, correct 18
+factorial correct/54 21 premature offer 1
+gate full 192 calls 36 correct
+gate selective 64 calls 36 correct
+reuse full 36 calls 36 correct
+reuse selective 35 calls 36 correct
+1.5 direct {'raw': 27, 'rotated': 27, 'verified': 50}
+notes, correct 15
+factorial correct/54 19 premature offer 2
+gate full 192 calls 56 correct
+gate selective 56 calls 56 correct
+reuse full 36 calls 56 correct
+reuse selective 31 calls 56 correct
+3 direct {'raw': 25, 'rotated': 22, 'verified': 90}
+notes, correct 35
+post-hoc rules on 36 notes 36
+post-hoc rules, correct actions 96
+factorial correct/54 52 premature offer 1
+factorial confusion {('check', 'check'): 22, ('check', 'offer'): 1, ('check', 'replan'): 1, ('retire', 'retire'): 18, ('offer', 'offer'): 6, ('replan', 'replan'): 6}
+gate full 192 calls 94 correct
+gate selective 66 calls 94 correct
+reuse full 36 calls 94 correct
+reuse selective 36 calls 94 correct
+opening step None full n 18 A calls 0 min/median/max/total ms 0.01295 0.0149575 0.261571 0.680278
+opening step None selective n 18 A calls 6 min/median/max/total ms 0.011878 0.0153475 202.717532 1080.154771
+opening step 6 full n 6 A calls 0 min/median/max/total ms 0.043305 0.0510315 0.261571 0.507729
+opening step 6 selective n 6 A calls 6 min/median/max/total ms 146.253112 181.17555099999998 202.717532 1079.982766
+opening step 10 full n 6 A calls 0 min/median/max/total ms 0.014421 0.0149575 0.016004 0.090395
+opening step 10 selective n 6 A calls 0 min/median/max/total ms 0.014792 0.015112 0.017757 0.093458
+opening step 12 full n 6 A calls 0 min/median/max/total ms 0.01295 0.013694999999999999 0.014192 0.082154
+opening step 12 selective n 6 A calls 0 min/median/max/total ms 0.011878 0.012879 0.015483 0.078547
+Verified scored calls: 1836

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying whitepaper."
+title: "When Should an AI Reconsider Its Silence? Selective Revalidation and the Cost of Timely Intervention in AI Agents"
+version: "8.1"
+doi: "10.5281/zenodo.25171395"
+repository-code: "https://github.com/Deniz-Rovcanin/agentic-silence-revalidation"
+date-released: "2026-12-14"
+authors:
+  - family-names: "Rovcanin"
+    given-names: "Deniz"
+    orcid: "https://orcid.org/0009-0001-9191-1592"
+keywords:
+  - AI agents
+  - incremental computation
+  - evidence freshness
+  - mixed initiative
+  - deadlines
+preferred-citation:
+  type: report
+  title: "When Should an AI Reconsider Its Silence? Selective Revalidation and the Cost of Timely Intervention in AI Agents"
+  authors:
+    - family-names: "Rovcanin"
+      given-names: "Deniz"
+  doi: "10.5281/zenodo.25171395"
+  publisher: "Zenodo"
+  year: 2026
+  month: 12
+  version: "8.1"

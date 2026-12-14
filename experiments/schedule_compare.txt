@@ -1,0 +1,43 @@
+Nezavisna provjera dodatka o rasporedima, verzija 7
+Pokretanje  python3 -B schedule_compare.py /putanja/do/AI-Revalidation-v7
+Okruženje  Python 3.12.16 i NumPy 2.3.5
+Ulaz su poslovi i sačuvani redoslijedi operacija na mašinama.
+Provjera koristi vlastiti proračun i ne pokreće kod iz arhive.
+Nije ponovljeno generisanje skupa rasporeda.
+
+Svaki uređeni par različitih rasporeda s istim početnim trajanjem
+testira se za dva kašnjenja od 1 do 4 i produženje roka od 0 do 4.
+Ako donja granica S prelazi rok, plan pada. Ako gornja granica U
+stane u rok, plan prolazi. Inače treba puni proračun.
+
+MINI    160 uređenih parova
+Plan 2  početno, prvo, drugo, oba kašnjenja    [19, 20, 20, 21]
+Plan 12  početno, prvo, drugo, oba kašnjenja    [19, 20, 20, 20]
+Pogrešne odluke uz samo S    70.241 / 358.400    19,5985%
+Propuštene opravdane ponude uz samo S    15.699 / 24.009    65,3880%
+Neopravdane ponude uz samo S među svim odlukama    4.449 / 358.400    1,2414%
+Odluke riješene granicama uz odgodu    279.427 / 358.400    77,9651%
+Najmanji broj grešaka iz pojedinačnih profila    848 / 358.400    0,2366%
+Puni proračuni rasporeda                   Oba odmah       A tek kad H padne
+Bez granica                                  716.800                629.755
+Uz iste granice S i U                        144.560                126.300
+Dodatna ušteda odgode uz S i U    18.260 / 144.560    12,6314%
+
+FT06    3.160 uređenih parova
+Pogrešne odluke uz samo S    9.656.683 / 159.264.000    6,0633%
+Propuštene opravdane ponude uz samo S    4.783.729 / 19.477.911    24,5598%
+Neopravdane ponude uz samo S među svim odlukama    923.132 / 159.264.000    0,5796%
+Odluke riješene granicama uz odgodu    145.744.838 / 159.264.000    91,5115%
+Najmanji broj grešaka iz pojedinačnih profila    2.413 / 159.264.000    0,0015%
+Puni proračuni rasporeda                   Oba odmah       A tek kad H padne
+Bez granica                              318.528.000            226.418.923
+Uz iste granice S i U                     23.582.488             16.731.699
+Dodatna ušteda odgode uz S i U    6.850.789 / 23.582.488    29,0503%
+
+Tabele S1 i S2 i uključeni brojevi iz summary.json i information.json su potvrđeni.
+Upareno poređenje je izvedeno za ovu provjeru. Ušteda broji slučajeve
+u kojima H prolazi, a granice same ne bi riješile provjeru A.
+Jedna odluka može tražiti dva puna proračuna. Brojevi su vezani za ove
+mreže i ne mjere vrijeme odziva, pozive modela, cijenu ili korist za tim.
+Minimum grešaka važi na ovoj mreži ako se mogu koristiti samo profili
+oba plana, rok i promjene. Identitet i struktura plana nisu dostupni.

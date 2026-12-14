@@ -1,0 +1,18 @@
+k=2, length=5, cases=7,776
+  Fewer / equal / more calls
+  Defer vs eager   (5031, 2739, 6)
+  Refresh vs eager (5025, 2751, 0)
+  Refresh vs defer (6, 7764, 6)
+  Reversals matching the proposed formula: 6
+k=3, length=6, cases=262,144
+  Fewer / equal / more calls
+  Defer vs eager   (189160, 72936, 48)
+  Refresh vs eager (189112, 73032, 0)
+  Refresh vs defer (48, 262048, 48)
+  Reversals matching the proposed formula: 48
+k=4, length=7, cases=10,000,000
+  Fewer / equal / more calls
+  Defer vs eager   (7891685, 2107955, 360)
+  Refresh vs eager (7891325, 2108675, 0)
+  Refresh vs defer (360, 9999280, 360)
+  Reversals matching the proposed formula: 360
